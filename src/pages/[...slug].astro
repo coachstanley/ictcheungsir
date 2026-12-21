@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const pages = await getCollection('pages');
+  
+  const articlePaths = articles.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, isArticle: true },
+  }));
+
+  const pagePaths = pages.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, isArticle: false },
+  }));
+
+  return [...articlePaths, ...pagePaths];
+}
+
+const { entry, isArticle } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{entry.data.title} | 張SIR教學平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#030712] text-slate-200 min-h-screen font-sans p-6 sm:p-12">
+  <div class="max-w-3xl mx-auto">
+    <a href="/" class="text-xs text-cyan-400 font-mono hover:underline mb-8 block">← 返回教學首頁</a>
+    
+    <header class="border-b border-slate-800 pb-6 mb-8">
+      {isArticle && (
+        <div class="text-xs font-mono text-cyan-400 mb-2">
+          [{entry.data.category}] • {entry.data.dse_module}
+        </div>
+      )}
+      <h1 class="text-3xl sm:text-4xl font-black text-white">{entry.data.title}</h1>
+    </header>
+
+    <div class="prose prose-invert prose-cyan max-w-none leading-relaxed space-y-4">
+      <Content />
+    </div>
+  </div>
+</body>
+</html>

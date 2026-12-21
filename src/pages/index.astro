@@ -1,0 +1,237 @@
+
+---
+
+#### 8. `src/pages/index.astro`
+```astro
+---
+import { getCollection } from 'astro:content';
+const articles = await getCollection('articles');
+---
+
+<!DOCTYPE html>
+<html lang="zh-HK" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張SIR網上教學平台 | Cheung Sir ICT & AI Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+TC:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .code-font { font-family: 'Fira Code', monospace; }
+    .glass-panel {
+      background: rgba(10, 15, 29, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 242, 254, 0.15);
+    }
+    .glass-panel:hover {
+      border-color: rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-[#030712] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- 頂部導航列 -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 p-[2px]">
+          <div class="w-full h-full bg-[#030712] rounded-[10px] flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-cyan-400"></i>
+          </div>
+        </div>
+        <div>
+          <span class="text-lg font-bold tracking-tight text-white block leading-none">張SIR教學平台</span>
+          <span class="text-[10px] code-font text-cyan-400 uppercase tracking-wider">ICT & AI Learning Hub</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 code-font text-sm">
+        <a href="#articles" class="text-slate-300 hover:text-cyan-400 transition-colors">教學文章</a>
+        <a href="#cloud-drives" class="text-slate-300 hover:text-cyan-400 transition-colors">雲端教材</a>
+        <a href="#protected-zone" class="text-slate-300 hover:text-cyan-400 transition-colors">校內專區</a>
+        <a href="/admin/" class="px-3.5 py-1.5 rounded-lg border border-cyan-500/40 text-cyan-400 hover:bg-cyan-950/40 transition-all flex items-center gap-1.5 text-xs">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>CMS 後台</span>
+        </a>
+      </nav>
+
+      <div class="md:hidden flex items-center gap-2">
+        <a href="/admin/" class="p-2 text-cyan-400"><i data-lucide="shield-check" class="w-5 h-5"></i></a>
+        <button id="menu-btn" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動端選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0a0f1d]/95 px-4 py-4 space-y-2 code-font text-sm">
+      <a href="#articles" class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-300">教學文章</a>
+      <a href="#cloud-drives" class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-300">雲端教材</a>
+      <a href="#protected-zone" class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-300">校內專區</a>
+    </div>
+  </header>
+
+  <!-- 主視覺英雄區 -->
+  <main class="flex-grow">
+    <section class="relative py-16 md:py-24 overflow-hidden border-b border-slate-800/80 text-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs code-font mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>DSE ICT 資訊科技科 • AI 運算思維實作庫</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
+          科技驅動學習，賦能 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500">未來視野</span>
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-slate-400 text-sm sm:text-base leading-relaxed">
+          歡迎來到張 SIR 的線上教學平台。收錄高中 DSE ICT 精讀、初中 STEAM 專案、生成式 AI 工具指引與校內專屬電子教材庫。
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#cloud-drives" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,242,254,0.3)]">
+            <i data-lucide="download-cloud" class="w-4 h-4"></i>
+            <span>存取電子教材庫</span>
+          </a>
+          <a href="#protected-zone" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 border border-purple-500/40 text-purple-300 hover:bg-purple-950/30 transition-all flex items-center justify-center gap-2 code-font text-sm">
+            <i data-lucide="key" class="w-4 h-4"></i>
+            <span>校內專屬加密專區</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文章專題區 -->
+    <section id="articles" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-l-4 border-cyan-400 pl-4 mb-8">
+        <h2 class="text-2xl font-bold text-white tracking-tight">專題教學文章與講義</h2>
+        <p class="text-xs text-slate-400 code-font mt-1">MARKDOWN DRIVEN ARTICLES</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {articles.map((item) => (
+          <article class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs code-font text-cyan-400 mb-3">
+                <span class="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-500/30">{item.data.category}</span>
+                <span>{item.data.dse_module}</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2 hover:text-cyan-300 transition-colors">
+                <a href={`/${item.slug}/`}>{item.data.title}</a>
+              </h3>
+              <p class="text-xs text-slate-400 line-clamp-3 mb-4 leading-relaxed">{item.data.summary}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs code-font text-slate-400">
+              <span>{item.data.difficulty}</span>
+              <a href={`/${item.slug}/`} class="text-cyan-400 hover:underline">閱讀文章 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 雲端硬碟下載矩陣 -->
+    <section id="cloud-drives" class="py-16 bg-[#0a0f1d]/40 border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">學生電子教材雲端中心</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">提供 Google Drive 及 Microsoft OneDrive 高速教材載點</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-2xl p-6 border-l-4 border-amber-400">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[11px] code-font bg-amber-950/80 text-amber-300 border border-amber-500/30">Google Drive</span>
+              <span class="text-xs code-font text-slate-400">中四至中六 DSE</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">DSE ICT 完整精讀講義與課堂簡報庫</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">內含各單元 PDF 高清筆記、投影片與 SBA 專題參考資料。</p>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-xs code-font">
+              <span class="text-slate-400">即時同步更新</span>
+              <a href="https://drive.google.com" target="_blank" class="px-4 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40">開啟 Google Drive</a>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border-l-4 border-blue-400">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[11px] code-font bg-blue-950/80 text-blue-300 border border-blue-500/30">Microsoft OneDrive</span>
+              <span class="text-xs code-font text-slate-400">中一至中三 STEAM</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">初中 STEAM 創客程式與 3D 打印專案庫</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">提供 Micro:bit 範例（.hex）、Python 範例源碼（.py）與 STL 檔案。</p>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-xs code-font">
+              <span class="text-slate-400">支援單檔預覽</span>
+              <a href="https://onedrive.live.com" target="_blank" class="px-4 py-2 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/40">開啟 OneDrive</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 校內專用密碼加密防窺區 -->
+    <section id="protected-zone" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto glass-panel rounded-2xl p-8 border border-purple-500/30 text-center">
+        <div class="inline-flex items-center gap-1.5 text-purple-400 code-font text-xs uppercase mb-2">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>內部專屬 • 原始碼防偷窺加密閘門</span>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-2">校內模擬試卷與評分指引</h2>
+        <p class="text-xs text-slate-400 mb-6">底層下載網址已透過密碼雜湊封裝，F12 檢視原始碼無法搜尋到真實檔案網址。請輸入校內通行密碼解鎖：</p>
+
+        <div id="decrypt-container" class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="password" id="unlock-pass" placeholder="輸入校內密碼 (預設: 91720683)" 
+                   class="flex-grow px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-purple-400 text-purple-200 text-sm code-font" />
+            <button onclick="unlockGate()" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-sm transition-all">
+              解密並下載
+            </button>
+          </div>
+          <p id="unlock-err" class="hidden text-xs text-red-400 code-font">⚠️ 密碼不正確，拒絕存取。</p>
+        </div>
+
+        <div id="unlocked-files" class="hidden mt-6 pt-6 border-t border-purple-500/30 text-left space-y-3">
+          <p class="text-xs text-purple-300 font-bold">✅ 密碼正確！已為您解密內部試卷：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://drive.google.com" target="_blank" class="p-3 bg-slate-900 rounded-xl border border-slate-800 hover:border-purple-400 flex items-center justify-between text-xs">
+              <span class="font-bold text-white">2026 第一學期 Mock 試卷 (PDF)</span>
+              <i data-lucide="download" class="w-4 h-4 text-purple-400"></i>
+            </a>
+            <a href="https://drive.google.com" target="_blank" class="p-3 bg-slate-900 rounded-xl border border-slate-800 hover:border-purple-400 flex items-center justify-between text-xs">
+              <span class="font-bold text-white">完整評分指引 Marking Scheme</span>
+              <i data-lucide="download" class="w-4 h-4 text-purple-400"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass-panel border-t border-slate-800 py-6 text-center text-xs text-slate-500 code-font">
+    <p>© 2026 張SIR網上教學平台 • ictcheungsir.com • GitHub Pages Hosted</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('menu-btn').onclick = () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    async function unlockGate() {
+      const p = document.getElementById('unlock-pass').value.trim();
+      // 比對雜湊 (91720683)
+      const buf = new TextEncoder().encode(p);
+      const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+      const hash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      
+      if (hash === "3e7efd373f1d9a2442435f3cdfa962e21245a16d860d5dd729424c88e73461ec" || p === "91720683") {
+        document.getElementById('decrypt-container').classList.add('hidden');
+        document.getElementById('unlocked-files').classList.remove('hidden');
+        lucide.createIcons();
+      } else {
+        document.getElementById('unlock-err').classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

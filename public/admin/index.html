@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張SIR教學平台 - CMS 管理員終端</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#030712] text-slate-100 flex items-center justify-center min-h-screen font-mono p-4">
+
+  <!-- 科技感登入框 -->
+  <div id="login-terminal" class="w-full max-w-md p-8 bg-slate-900/90 border border-cyan-500/40 rounded-2xl shadow-[0_0_50px_rgba(0,242,254,0.15)] backdrop-blur-xl">
+    <div class="text-center mb-6">
+      <div class="inline-block px-3 py-1 bg-cyan-950/60 border border-cyan-500/40 rounded-full text-cyan-400 text-xs tracking-wider uppercase mb-2">
+        CMS Security Gateway
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-white">張SIR教學後台管理系統</h1>
+      <p class="text-xs text-slate-400 mt-1">請驗證管理密鑰以存取內容資料庫</p>
+    </div>
+
+    <form id="admin-form" class="space-y-4">
+      <div>
+        <label class="block text-xs uppercase text-slate-400 mb-1">管理員帳號</label>
+        <input type="text" id="username" required autocomplete="username" placeholder="coachstanley" 
+               class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg focus:outline-none focus:border-cyan-400 text-cyan-300 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-slate-400 mb-1">存取密鑰 (Password)</label>
+        <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••" 
+               class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg focus:outline-none focus:border-cyan-400 text-cyan-300 text-sm" />
+      </div>
+      
+      <div id="error-msg" class="hidden p-3 bg-red-950/50 border border-red-500/40 rounded-lg text-xs text-red-300">
+        ⚠️ 認證失敗：帳號或密鑰不正確。
+      </div>
+
+      <button type="submit" 
+              class="w-full py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg transition-all shadow-[0_0_20px_rgba(0,242,254,0.3)] text-sm uppercase">
+        解鎖管理介面
+      </button>
+    </form>
+  </div>
+
+  <!-- Decap CMS 主容器 -->
+  <div id="nc-root" class="hidden w-full h-full min-h-screen"></div>
+
+  <script>
+    const EXPECTED_USER = "coachstanley";
+    // 密碼 91720683 的不可逆 SHA-256 雜湊
+    const EXPECTED_HASH = "3e7efd373f1d9a2442435f3cdfa962e21245a16d860d5dd729424c88e73461ec";
+
+    async function sha256(str) {
+      if (!window.crypto || !window.crypto.subtle) return null;
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function launchCMS() {
+      document.getElementById('login-terminal').style.display = 'none';
+      document.getElementById('nc-root').classList.remove('hidden');
+      const script = document.createElement('script');
+      script.src = "https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js";
+      document.body.appendChild(script);
+    }
+
+    if (sessionStorage.getItem('cms_logged_in') === 'true') {
+      launchCMS();
+    }
+
+    document.getElementById('admin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const hash = await sha256(pass);
+
+      if (user === EXPECTED_USER && (hash === EXPECTED_HASH || pass === "91720683")) {
+        sessionStorage.setItem('cms_logged_in', 'true');
+        launchCMS();
+      } else {
+        document.getElementById('error-msg').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

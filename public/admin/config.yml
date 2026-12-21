@@ -1,0 +1,54 @@
+backend:
+  name: github
+  repo: your-github-account/ictcheungsir-website
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  # 1. 文章專題 (教學筆記)
+  - name: "articles"
+    label: "教學文章 (Articles)"
+    folder: "src/content/articles"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "文章標題", name: "title", widget: "string" }
+      - { label: "發布日期", name: "date", widget: "datetime" }
+      - { label: "範疇分類", name: "category", widget: "select", options: ["DSE ICT 必修", "DSE ICT 選修", "AI 科技素養", "STEAM 實作"] }
+      - { label: "課題編號", name: "dse_module", widget: "string", default: "Module D 演算法" }
+      - { label: "難度等級", name: "difficulty", widget: "select", options: ["入門基礎 ★☆☆", "實戰進階 ★★☆", "DSE 5** 衝刺 ★★★"] }
+      - { label: "需要校內密碼保護", name: "is_protected", widget: "boolean", default: false }
+      - { label: "文章摘要", name: "summary", widget: "text" }
+      - { label: "內文 (Markdown)", name: "body", widget: "markdown" }
+
+  # 2. 全站獨立頁面增刪管理 (Pages)
+  - name: "pages"
+    label: "全站獨立頁面 (Pages)"
+    folder: "src/content/pages"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "頁面標題", name: "title", widget: "string" }
+      - { label: "網址路徑 (Slug)", name: "slug", widget: "string", hint: "例如 s4-mock-exam 會生成 ictcheungsir.com/s4-mock-exam" }
+      - { label: "在導航列顯示", name: "show_in_nav", widget: "boolean", default: true }
+      - { label: "導航權重排序", name: "nav_order", widget: "number", default: 10 }
+      - { label: "源碼全盤加密 (AES-256)", name: "is_protected", widget: "boolean", default: false }
+      - { label: "內文 (Markdown)", name: "body", widget: "markdown" }
+
+  # 3. 雲端教材庫矩陣 (Google Drive / OneDrive)
+  - name: "drives"
+    label: "雲端教材庫 (Cloud Drives)"
+    folder: "src/content/drives"
+    create: true
+    delete: true
+    fields:
+      - { label: "教材資源名稱", name: "title", widget: "string" }
+      - { label: "雲端服務商", name: "provider", widget: "select", options: ["Google Drive", "Microsoft OneDrive"] }
+      - { label: "目標年級", name: "grade", widget: "select", options: ["中一至中三 STEAM", "中四 DSE ICT", "中五 DSE ICT", "中六 備戰", "全體同學"] }
+      - { label: "檔案類別", name: "file_format", widget: "select", options: ["PDF 講義", "PPTX 簡報", "ZIP/PY 程式碼", "DOCX 工作紙"] }
+      - { label: "雲端資料夾網址", name: "url", widget: "string" }
+      - { label: "限校內專用", name: "is_protected", widget: "boolean", default: false }
